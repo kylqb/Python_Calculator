@@ -17,12 +17,12 @@ rows = len(button_keys)
 columns = len(button_keys[0])
 
 #colors
-color_espresso = "#5A2A27"
-color_terracotta = "#8D5B4C"
-color_mauve = "#5C4742"
-color_taupe = "#A5978B"
-color_silver = "#C4BBAF"
-color_orange = "#F7954A"
+colors = {"espresso" : "#5A2A27",
+          "terracotta" : "#8D5B4C",
+          "mauve" : "#5C4742",
+          "taupe" :"#A5978B",
+          "silver" : "#C4BBAF",
+          "orange" : "#F7954A"}
 
 #window setup
 window = tk.Tk()
@@ -32,7 +32,7 @@ frame = tk.Frame(window)
 
 #buttons and label
 label = tk.Label(frame, text= "0", font= ("Arial, 45"),
-                 foreground=color_silver, background=color_mauve, 
+                 foreground=colors["silver"], background=colors["mauve"], 
                  anchor="e", width= columns)
 label.grid(row=0, column=0, columnspan=columns, sticky="we")
 
@@ -43,11 +43,11 @@ for row in range(rows):
                            width=columns-1, height=1,
                            command=lambda value=value: button_clicked(value))
         if value in functions:
-            button.config(foreground=color_orange, background=color_espresso)
+            button.config(foreground=colors["orange"], background=colors["espresso"])
         elif value in operators:
-            button.config(foreground=color_orange, background=color_espresso)
+            button.config(foreground=colors["orange"], background=colors["espresso"])
         else:
-            button.config(foreground=color_silver, background=color_terracotta)
+            button.config(foreground=colors["silver"], background=colors["terracotta"])
         button.grid(row=row+1, column=column)
 
 frame.pack()
