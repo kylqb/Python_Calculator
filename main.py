@@ -1,4 +1,5 @@
 import tkinter as tk
+from math import sqrt 
 
 
 #declare buttons
@@ -10,7 +11,7 @@ button_keys=[
     ["0", ".", "√", "="]
 ]
 
-operators = ['÷', 'x', '-', '+', '=']
+operators = ['÷', 'x', '-', '+', '=', '√']
 functions = ['AC', '+/-', '%']
 rows = len(button_keys)
 columns = len(button_keys[0])
@@ -32,7 +33,7 @@ frame = tk.Frame(window)
 #buttons and label
 label = tk.Label(frame, text= "0", font= ("Arial, 45"),
                  foreground=color_silver, background=color_mauve, 
-                 anchor="e")
+                 anchor="e", width= columns)
 label.grid(row=0, column=0, columnspan=columns, sticky="we")
 
 for row in range(rows):
@@ -50,12 +51,79 @@ for row in range(rows):
         button.grid(row=row+1, column=column)
 
 frame.pack()
+A = "0"
+operator = None
+B = None
+
+
+def clear_all():
+    global A,B, operator
+
+    A = "0"
+    operator = None
+    B = None
+
+
+def remove_zero_decimal(num):
+    if num % 1 == 0:
+        num = int(num)
+    return str(num)
 
 
 def button_clicked(value):
-    pass
+    global operators, functions,label, A, B, operator
+
+    if  value in operators:
+        if value == "=":
+            if A is not None and operator is not None:
+                B = label["text"]
+                numA= float(A)
+                numB= float(B)
+
+                if operator == "+":
+                    label["text"] = remove_zero_decimal (numA+numB)
+                elif operator == "-":
+                    label["text"] = remove_zero_decimal (numA-numB)
+                elif operator == "x":
+                    label["text"] = remove_zero_decimal (numA*numB)
+                elif operator == "÷":
+                    label["text"] = remove_zero_decimal (numA/numB)
+
+                clear_all()
+                
+        elif value in "+-x÷√":
+            if operator is None:
+                A = label["text"]
+                label["text"] = "0"
+                B = "0"
+                operator = value
+
+                if operator == "√":
+                    numA = float(A)
+                    square = sqrt(numA)
+                    label["text"] = remove_zero_decimal(square)
 
 
+    elif value in functions:
+        if value == "AC":
+            clear_all()
+            label["text"] = "0"
+        elif value == "+/-":
+            result = float(label["text"]) * -1
+            label["text"] = remove_zero_decimal(result)
+        elif value == "%":
+            result = float(label["text"]) / 100
+            label["text"] = remove_zero_decimal(result)
+
+    else: #digits or .
+        if value == ".":
+            if value not in label["text"]:
+                label["text"] += value
+        elif value in "0123456789":
+            if label["text"]== "0":
+                label["text"]=value #replace 0
+            else: 
+                label["text"] +=value #appead digit
 #center the window on the screen
 window.update()
 window_width = window.winfo_width()
